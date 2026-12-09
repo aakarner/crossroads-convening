@@ -37,7 +37,7 @@ The site is plain static HTML, CSS and JS, with no build step, no dependencies a
 - **Colors:** tokens in `:root` in `styles.css`. The palette is `--asphalt` (dark), `--paper`, `--red`, `--yellow`, `--green` and `--blue`, plus darker `*-text` variants used for text on light backgrounds.
 - **Fonts** (Google Fonts): **Archivo** for display, used condensed, bold and uppercase for headings, and **Public Sans** for body text.
 - **Sections** alternate dark, paper and white bands. Each section starts with a `kicker` label, then an `h2`.
-- **Components:** `btn`, `kicker`, `callout`, `route`/`stop` (timeline), `goal-line` (themed goals), `people` (organizer grid), `link-card`, `stats`, `gallery` with the `lightbox` viewer, and `video-card` (YouTube facade).
+- **Components:** `btn` (variants: `btn--yellow`, `btn--dark`, `btn--ghost` on dark, `btn--outline` on yellow), `kicker`, `callout`, `route`/`stop` (timeline), `goal-line` (themed goals), `people` (organizer grid), `link-card`, `stats`, `gallery` with the `lightbox` viewer, and `video-card` (YouTube facade).
 - **Colors carry meaning in the goals.** Learn is red, Connect is yellow, Include is green, and Stay independent is blue. A colleague pointed out that decorative color implies relationships that don't exist, so keep color meaningful.
 - **Responsive breakpoints:** the nav collapses at 820px, the timeline turns vertical at 980px, the goal lines turn vertical at 760px, and the gallery drops to 2 columns at 860px. Always check a phone width (375px).
 
@@ -51,14 +51,17 @@ The site is plain static HTML, CSS and JS, with no build step, no dependencies a
 2. **Event organizers** (`index.html`, `#organizers`)
    - **Format:** 18 people, alphabetical by last name, written as `Name, <span>Affiliation</span>`.
    - **Who can be listed:** only people who have opted in. Confirm every addition, removal, or affiliation change with Alex before publishing.
-   - **Spellings and affiliations to keep exactly:** **Syndney Tate** (this spelling is correct, not "Sydney"), High Street Consulting. Adonia Lugo's "affiliation" is her title, "Urban Anthropologist & Mobility Justice Strategist". Lindiwe Rennert: The Lab @ DDOT. Naomi Doerner: Naomi Doerner Strategies. Djoulissa Louis-Jean: Trust for Public Land.
+   - **Spellings and affiliations to keep exactly:** **Syndney Tate** (this spelling is correct, not "Sydney"), High Street Consulting. Adonia Lugo's "affiliation" is her title, "Urban Anthropologist & Mobility Justice Strategist". Lindiwe Rennert: The Lab @ DC (corrected from "The Lab @ DDOT" in December 2026). Naomi Doerner: Naomi Doerner Strategies. Djoulissa Louis-Jean: Trust for Public Land.
    - **Advisory committee:** Naomi Doerner and Lindiwe Rennert are on it, but everyone is listed together as event organizers, with no separate labels.
    - **Not currently listed:** people who haven't opted in, and people who have stepped back from planning. Don't add anyone without confirmation.
 3. **Affiliation disclaimer (required, site-wide).** This exact text must stay in the footer of **every** page and under the organizers list:
    > Organizational affiliations are listed for identification purposes only and do not imply endorsement by those organizations.
 
    Treat every organizer's affiliation as identification only: show it next to the person's name, but don't use that organization's logo, describe it as a sponsor or partner, or mention it in promotional, registration, or social content. Only the organizations on the sponsors list are sponsors.
-4. **Survey link:** https://forms.gle/WN1tqSvrnoCo23718 (the "Crossroads Interest Survey", for staying in touch or volunteering). It's used twice in `index.html`: the timeline's "Now" stop and the final button.
+4. **Sign-up links.** There are two, kept separate:
+   - **Email updates:** https://crossroadsconvening.eo.page/yxfrn (an EmailOctopus sign-up form). It's used in `index.html`: the timeline's "Now" stop and the first "Stay on the line" button.
+   - **Volunteer or sponsor:** https://forms.gle/WN1tqSvrnoCo23718 (the "Crossroads Interest Survey" Google Form). It's used in `index.html` (the "Now" stop and the second "Stay on the line" button) and in `2026.html` (the sponsor ask).
+   - **LinkedIn:** https://www.linkedin.com/company/crossroads-transportation-equity. It's in the footer of every page and under the "Stay on the line" buttons.
 5. **Timeline:** the next convening is planned for **spring 2028**, with webinars in the meantime. Dates and location are TBA. Edit the `<li class="stop">` items in `index.html`: `stop--done` marks past stops, `stop--now` the current one, and `stop--terminal` the last.
 6. **Proceedings** (`proceedings.html`)
    - **Generated file:** it's built from the Word file *Crossroads Convening Summary.docx* (in the organizers' Google Drive) by `tools/build-proceedings.ps1`. **Never hand-edit between the `BEGIN`/`END` marker comments**: edit the Word file and re-run the script (see `README.md`).
@@ -70,7 +73,7 @@ The site is plain static HTML, CSS and JS, with no build step, no dependencies a
    - **Alt text** describes the scene and doesn't identify people.
    - **To add a photo:** create both sizes, strip metadata, and copy a `<li class="gallery__item">`.
 8. **Sponsors** (`2026.html`): Union of Concerned Scientists is the foundational sponsor, and there are five additional sponsors. Logos are in `assets/img/`.
-9. **Public contact email:** crossroadsconvening@gmail.com. This is the only email address that belongs on the site.
+9. **Public contact email:** info@crossroadsconvening.org (replaced crossroadsconvening@gmail.com in December 2026). This is the only email address that belongs on the site. It appears in every page's footer, under the organizers list, and in the sponsor ask on `2026.html`.
 
 ## Hosting and domain
 
